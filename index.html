@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福星雷达 · 福建师范大学校园资讯</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2230'/%3E%3Cg stroke='%234fa3b3' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='2' fill='%234fa3b3' stroke='none'/%3E%3Cpath d='M16 8a8 8 0 0 1 8 8'/%3E%3Cpath d='M16 4a12 12 0 0 1 12 12'/%3E%3Cpath d='M20.5 20.5 26 26'/%3E%3C/g%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('fusheng-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="福星雷达">
+      <span class="brand-mark"><img id="brand-logo" class="brand-logo" src="brand/light-4.png" alt=""></span>
+      <span class="brand-text"><span class="brand-kicker">FUSTAR</span><strong>福星雷达</strong><small>福建师范大学校园资讯</small></span>
+    </a>
+    <nav>
+      <div class="side-group">导航</div>
+      <button class="nav active" data-page="radar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="m13.41 10.59 5.66-5.66"/></svg><span>今日雷达</span></button>
+      <button class="nav" data-page="timeline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>时间与冲突</span></button>
+      <button class="nav" data-page="topics"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>主题地图</span></button>
+      <button class="nav" data-page="changelog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>更新日志</span><span class="changelog-unread-dot" data-unread="false" aria-hidden="true"></span></button>
+      <button class="nav" data-page="history"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span>历史归档</span></button>
+      
+      
+    </nav>
+    <div class="side-group">外观</div>
+    <div class="side-theme" id="theme-seg">
+      <button class="seg-item active" data-theme="gongwen">公文风</button>
+      <button class="seg-item" data-theme="modern">现代风</button>
+    </div>
+    <div class="sidebar-note">在线分享版 · 只读快照<br>数据更新于 2026-08-07 20:22</div>
+  </aside>
+
+  <main>
+    <header id="page-header">
+      <div><h1 id="page-title">今日雷达</h1><p id="page-subtitle">从“新文章”中找出真正需要提前行动的时间点。</p></div>
+      <div class="header-actions"><span id="run-state" class="run-state">尚未运行</span></div>
+    </header>
+
+    <section id="page-radar" class="page active">
+      <div class="stats">
+        <article><span>未读资讯</span><strong id="stat-unread">0</strong><small>待处理的新条目</small></article>
+        <article><span>高优先级</span><strong id="stat-urgent">0</strong><small>评分 8 分以上</small></article>
+        <article><span>已启用来源</span><strong id="stat-sources">0</strong><small id="stat-failed">运行状态正常</small></article>
+        <article><span>自动抓取</span><strong id="stat-auto">关闭</strong><small id="stat-times">07:20、18:20</small></article>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="搜索党校、竞赛、奖学金……">
+        <div class="seg" id="level-seg"><button class="seg-item active" data-level="">全部</button><button class="seg-item" data-level="8">重要</button></div>
+        <select id="group-filter"><option>全部</option><option>校级</option><option>学工部</option><option>党建党校</option><option>物能院</option><option>信息公开</option><option>招生办</option><option>采购招标</option><option>就业</option></select>
+        <select id="category-filter"><option>全部</option><option>竞赛</option><option>党建党校</option><option>评优资助</option><option>教学安排</option><option>团学实践</option><option>学术活动</option><option>校园动态</option></select>
+        <select id="access-filter"><option value="all">全部权限</option><option value="public">公开访问</option><option value="campus_ip">仅校内 IP</option><option value="login">需要登录</option><option value="restricted">访问受限</option><option value="unknown">待核验</option></select>
+        <label class="check"><input id="unread-only" type="checkbox"> 只看未读</label>
+        <button id="read-all" class="quiet">全部标为已读</button>
+      </div>
+      <div id="items" class="feed"><div class="empty">点击“立即抓取”，建立你的第一份校园资讯基线。</div></div>
+    </section>
+
+    <section id="page-topics" class="page">
+      <div class="section-heading"><div><h2>主题地图</h2><p>按主题看校园：分类主题与你的关注词。点击任意主题卡片进入该主题的全部资讯。</p></div><span id="topic-count"></span></div>
+      <div id="topics" class="topics"><div class="empty">正在读取主题……</div></div>
+    </section>
+
+    <section id="page-topic" class="page">
+      <div class="detail-head">
+        <button id="topic-back" class="quiet">← 返回主题地图</button>
+        <div><h2 id="topic-detail-title"></h2><p id="topic-detail-sub"></p></div>
+      </div>
+      <div id="topic-items" class="feed"><div class="empty">正在读取该主题的全部资讯……</div></div>
+    </section>
+
+    <section id="page-changelog" class="page">
+      <div class="cl-shell">
+        <header class="cl-hero">
+          <div class="cl-hero-main">
+            <div class="cl-eyebrow">CHANGELOG</div>
+            <h1 class="cl-title">更新日志</h1>
+            <p class="cl-tag">这个项目最近做了什么 · 新功能、优化与修复，都写在这里。</p>
+          </div>
+          <button id="cl-toggle" class="cl-add-toggle">＋ 补记一条</button>
+        </header>
+        <div class="cl-card" id="cl-card">
+          <h2>手动补记一条</h2>
+          <div class="cl-form-row"><select id="cl-kind"><option value="new">新增</option><option value="improve" selected>优化</option><option value="announce">公告</option><option value="removed">移除</option></select><input id="cl-title" maxlength="120" placeholder="标题，例如：调整抓取频率"></div>
+          <div class="cl-form-row"><textarea id="cl-detail" rows="3" placeholder="这次改动做了什么、为什么（可选）"></textarea></div>
+          <button id="cl-add" class="cl-add">记录到更新日志</button>
+        </div>
+        <div class="cl-days" id="cl-days"></div>
+      </div>
+    </section>
+
+    <section id="page-history" class="page">
+      <div class="section-heading"><div><h2>历史归档与经典案例</h2><p>超过一年的资料不再参与今日高优先级推荐，但保留用于参考和检索。</p></div><span id="history-count"></span></div>
+      <div id="history-items" class="feed"><div class="empty">正在读取历史资料……</div></div>
+    </section>
+
+    <section id="page-timeline" class="page">
+      <div class="section-heading"><div><h2>时间锚点</h2><p>按日期从新到旧排列。这里展示的是正文中的活动、开始、截止或结束日期，不是文章发布日期；未来日期仅在正文有明确安排语境时保留。</p></div></div>
+      <div id="conflicts" class="conflicts"></div>
+      <div id="timeline" class="timeline"><div class="empty">抓取后会在这里形成事件时间线。</div></div>
+    </section>
+
+    <section id="page-sources" class="page">
+      <div class="section-heading"><div><h2>栏目级信息源</h2><p>每个开关对应一个已经核实的具体栏目，而不是笼统的网站首页。</p></div><span id="source-count"></span></div>
+      <div id="sources" class="source-groups"></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="settings-grid">
+        <article class="panel wide brand-settings"><h2>左上角品牌图标</h2><p>从你设计的 10 个方案中直接切换。推荐选择“跟随主题”，浅色界面使用流星环，深色界面使用雷达星。</p><div id="brand-picker" class="brand-picker" role="radiogroup" aria-label="品牌图标"></div></article>
+        <article class="panel"><h2>自动运行</h2><label class="switch-row"><span><b>启用定时抓取</b><small>程序保持运行时，在指定时间自动检查。</small></span><input id="auto-enabled" type="checkbox"></label><label>每日运行时间<input id="schedule-times" value="07:20,18:20"><small>多个时间用英文逗号分隔</small></label></article>
+        <article class="panel"><h2>冲突判断</h2><label>缓冲天数<input id="conflict-days" type="number" min="0" max="14" value="2"><small>竞赛与党校日期相距不超过该天数时提醒</small></label></article>
+        <article class="panel wide"><h2>我的关注词</h2><label><textarea id="keywords" rows="5"></textarea><small>用于个性化评分与主题地图聚合，多个词用逗号分隔</small></label></article>
+        <article class="panel wide"><h2>数据校正</h2><p>重新检查现有条目的正文发布时间和访问权限，并清理列表页带入的日期、摘要等杂质。</p><button id="repair-btn" class="quiet">重新校正现有数据</button></article>
+      </div>
+      <button id="save-settings" class="primary">保存设置</button><span id="save-result"></span>
+    </section>
+  </main>
+</div>
+
+<div id="drawer-overlay" class="drawer-overlay" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <header class="drawer-head">
+    <div class="drawer-meta"></div>
+    <button id="drawer-close" class="icon-btn" aria-label="关闭">✕</button>
+  </header>
+  <div class="drawer-body">
+    <h2 class="drawer-title"></h2>
+    <div class="drawer-reason" hidden></div>
+    <div class="drawer-points" hidden></div>
+    <div class="drawer-excerpt"></div>
+  </div>
+  <footer class="drawer-foot">
+    <a id="drawer-original" class="btn primary" target="_blank" rel="noreferrer">查看原文</a>
+    <button id="drawer-star" class="btn quiet">★ 收藏</button>
+  </footer>
+</aside>
+<script src="api-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
