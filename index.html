@@ -16,12 +16,15 @@
       <span class="brand-text"><span class="brand-kicker">FUSTAR</span><strong>福星雷达</strong><small>福建师范大学校园资讯</small></span>
     </a>
     <nav>
-      <div class="side-group">导航</div>
-      <button class="nav active" data-page="radar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="m13.41 10.59 5.66-5.66"/></svg><span>今日雷达</span></button>
+      <div class="side-group">内容</div>
+      <button class="nav active" data-page="radar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><path d="m13.41 10.59 5.66-5.66"/></svg><span>今日雷达</span><span class="nav-badge" id="radar-unread" hidden></span></button>
+      <button class="nav" data-page="stars"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>我的收藏</span></button>
       <button class="nav" data-page="timeline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>时间与冲突</span></button>
       <button class="nav" data-page="topics"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>主题地图</span></button>
+      <div class="side-group">后台</div>
       <button class="nav" data-page="changelog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>更新日志</span><span class="changelog-unread-dot" data-unread="false" aria-hidden="true"></span></button>
       <button class="nav" data-page="history"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span>历史归档</span></button>
+      
       
       
     </nav>
@@ -30,7 +33,7 @@
       <button class="seg-item active" data-theme="gongwen">公文风</button>
       <button class="seg-item" data-theme="modern">现代风</button>
     </div>
-    <div class="sidebar-note">在线分享版 · 只读快照<br>数据更新于 2026-08-07 20:50</div>
+    <div class="sidebar-note">在线分享版 · 只读快照<br>数据更新于 2026-08-08 11:37</div>
   </aside>
 
   <main>
@@ -40,23 +43,29 @@
     </header>
 
     <section id="page-radar" class="page active">
-      <div class="stats">
-        <article><span>未读资讯</span><strong id="stat-unread">0</strong><small>待处理的新条目</small></article>
-        <article><span>高优先级</span><strong id="stat-urgent">0</strong><small>评分 8 分以上</small></article>
-        <article><span>已启用来源</span><strong id="stat-sources">0</strong><small id="stat-failed">运行状态正常</small></article>
-        <article><span>自动抓取</span><strong id="stat-auto">关闭</strong><small id="stat-times">07:20、18:20</small></article>
-      </div>
+      <section class="hot-board" aria-label="今日热点">
+        <header class="hot-head">
+          <span class="hot-date" id="hot-date"></span>
+          <strong class="hot-name">今日热点</strong>
+          <a class="hot-more" href="#items">查看全部 ›</a>
+        </header>
+        <ol class="hot-list" id="hot-list"><li class="hot-empty">正在加载热点榜……</li></ol>
+      </section>
 
       <div class="toolbar">
         <input id="search" placeholder="搜索党校、竞赛、奖学金……">
         <div class="seg" id="level-seg"><button class="seg-item active" data-level="">全部</button><button class="seg-item" data-level="8">重要</button></div>
-        <select id="group-filter"><option>全部</option><option>校级</option><option>学工部</option><option>党建党校</option><option>物能院</option><option>信息公开</option><option>招生办</option><option>采购招标</option><option>就业</option></select>
-        <select id="category-filter"><option>全部</option><option>竞赛</option><option>党建党校</option><option>评优资助</option><option>教学安排</option><option>团学实践</option><option>学术活动</option><option>校园动态</option></select>
-        <select id="access-filter"><option value="all">全部权限</option><option value="public">公开访问</option><option value="campus_ip">仅校内 IP</option><option value="login">需要登录</option><option value="restricted">访问受限</option><option value="unknown">待核验</option></select>
-        <label class="check"><input id="unread-only" type="checkbox"> 只看未读</label>
-        <button id="read-all" class="quiet">全部标为已读</button>
+        <label class="check" title="勾选后列表只显示尚未阅读的资讯。点开任意一条会标记为已读并移出本列表；「全部标为已读」可一键清空未读。"><input id="unread-only" type="checkbox"> 只看未读<span id="unread-only-count"></span></label>
+        <button id="filter-toggle" class="quiet" aria-expanded="false">更多筛选</button>
+        <button id="read-all" class="quiet" title="把所有资讯标记为已读，清空未读计数">全部标为已读</button>
+      </div>
+      <div id="filter-panel" class="filter-panel" hidden>
+        <select id="group-filter" title="按信息源分组筛选"><option>全部</option><option>校级</option><option>学工部</option><option>党建党校</option><option>物能院</option><option>信息公开</option><option>招生办</option><option>采购招标</option><option>就业</option><option>公众号</option></select>
+        <select id="category-filter" title="按资讯分类筛选"><option>全部</option><option>竞赛</option><option>党建党校</option><option>评优资助</option><option>教学安排</option><option>团学实践</option><option>学术活动</option><option>校园动态</option></select>
+        <select id="access-filter" title="按访问权限筛选"><option value="all">全部权限</option><option value="public">公开访问</option><option value="campus_ip">仅校内 IP</option><option value="login">需要登录</option><option value="restricted">访问受限</option><option value="unknown">待核验</option></select>
       </div>
       <div id="items" class="feed"><div class="empty">点击“立即抓取”，建立你的第一份校园资讯基线。</div></div>
+      <div id="feed-more" class="feed-more" hidden><button id="load-more-btn" class="quiet">加载更多</button><span id="feed-more-hint"></span></div>
     </section>
 
     <section id="page-topics" class="page">
@@ -92,9 +101,15 @@
       </div>
     </section>
 
+    <section id="page-stars" class="page">
+      <div class="section-heading"><div><h2>我的收藏</h2><p>收藏的重点资讯，随时回看。取消收藏后会自动移出本页。</p></div><span id="stars-count"></span></div>
+      <div id="stars-items" class="feed"><div class="empty">正在读取收藏……</div></div>
+    </section>
+
     <section id="page-history" class="page">
       <div class="section-heading"><div><h2>历史归档与经典案例</h2><p>超过一年的资料不再参与今日高优先级推荐，但保留用于参考和检索。</p></div><span id="history-count"></span></div>
       <div id="history-items" class="feed"><div class="empty">正在读取历史资料……</div></div>
+      <div id="history-more" class="feed-more" hidden><button id="history-more-btn" class="quiet">加载更多</button><span id="history-more-hint"></span></div>
     </section>
 
     <section id="page-timeline" class="page">
@@ -105,6 +120,7 @@
 
     <section id="page-sources" class="page">
       <div class="section-heading"><div><h2>栏目级信息源</h2><p>每个开关对应一个已经核实的具体栏目，而不是笼统的网站首页。</p></div><span id="source-count"></span></div>
+      <div class="sources-actions"><button id="verify-links-btn" class="btn quiet">重新验证公众号链接</button></div>
       <div id="sources" class="source-groups"></div>
     </section>
 
@@ -117,6 +133,30 @@
         <article class="panel wide"><h2>数据校正</h2><p>重新检查现有条目的正文发布时间和访问权限，并清理列表页带入的日期、摘要等杂质。</p><button id="repair-btn" class="quiet">重新校正现有数据</button></article>
       </div>
       <button id="save-settings" class="primary">保存设置</button><span id="save-result"></span>
+    </section>
+
+    <section id="page-api-usage" class="page">
+      <div class="section-heading"><div><h2>DeepSeek API 用量</h2><p>余额与消费趋势来自本地用量监控（deepseek-usage-monitor）的每日快照，与 PowerShell 定时任务共用同一份记录文件。</p></div>
+        <span class="usage-actions"><span id="usage-note" class="usage-note"></span><button id="usage-refresh" class="quiet">刷新余额</button><button id="usage-snapshot" class="quiet">立即快照</button></span></div>
+      <div id="usage-body">
+        <div class="stats">
+          <article><span>当前余额</span><strong id="usage-balance">--</strong><small id="usage-balance-sub">等待数据</small></article>
+          <article><span>最近消费</span><strong id="usage-spend">--</strong><small id="usage-spend-sub">--</small></article>
+          <article><span>日均消费</span><strong id="usage-daily">--</strong><small id="usage-daily-sub">--</small></article>
+          <article><span>监控状态</span><strong id="usage-state">检查中</strong><small id="usage-state-sub">本地每日快照</small></article>
+        </div>
+        <div class="panel wide">
+          <h2>余额趋势</h2>
+          <p>最近 30 条快照的总余额曲线（TotalBalance）。</p>
+          <div id="usage-chart"></div>
+        </div>
+        <div class="panel wide">
+          <h2>记录明细</h2>
+          <p>最近 15 条余额快照，与 usage_history.csv 逐列对应。</p>
+          <div class="usage-table-wrap"><div id="usage-table"></div></div>
+        </div>
+      </div>
+      <div id="usage-guide" class="empty" hidden></div>
     </section>
   </main>
 </div>
@@ -132,6 +172,7 @@
     <div class="drawer-reason" hidden></div>
     <div class="drawer-points" hidden></div>
     <div class="drawer-excerpt"></div>
+    <div id="drawer-content" hidden></div>
   </div>
   <footer class="drawer-foot">
     <a id="drawer-original" class="btn primary" target="_blank" rel="noreferrer">查看原文</a>
