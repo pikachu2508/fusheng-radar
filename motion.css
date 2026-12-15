@@ -1,4 +1,4 @@
-/* Shared state transitions. Moving a surface never changes its layout box. */
+
 :root {
   --motion-tap: 90ms;
   --motion-feedback: 140ms;
@@ -11,7 +11,7 @@
   font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Keep pointer and keyboard feedback local even inside a long feed. */
+  
   :where(button, .btn, .pill-button):not(:disabled):active { scale: .98; }
   :where(button, .btn, .pill-button) {
     transition: scale var(--motion-tap) var(--motion-settle),
@@ -47,7 +47,7 @@
     transition-delay: 0s, var(--motion-feedback);
   }
 
-  /* Native dialogs keep their focus and Escape handling. */
+  
   dialog, dialog::backdrop {
     opacity: 0;
     transition: opacity var(--motion-feedback), display var(--motion-feedback) allow-discrete,
@@ -122,17 +122,17 @@ button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offse
   .run-log-detail { overflow-wrap: anywhere; }
 }
 .feed .item-main { min-width: 0; overflow-wrap: anywhere; }
-/* Changes stay on the control, heading or first result. Never composite a whole feed. */
+
 :where(.number, [id$="-count"], #total, #fetch-progress-counts, .tl-day-count, .nav-count) {
   font-variant-numeric: tabular-nums;
 }
 .motion-label { display:inline-block; max-width:100%; vertical-align:baseline; overflow-wrap:anywhere }
-#items[aria-busy="true"]::before {
-  content:"正在更新资讯…"; position:absolute; z-index:2; inset-inline-end:8px; top:4px;
+#feed-update:not(:empty) {
+  position:fixed; z-index:38; inset-inline-end:16px; bottom:calc(16px + env(safe-area-inset-bottom));
   padding:4px 10px; border-radius:8px; background:var(--surface); color:var(--text-2);
   font-size:13px; pointer-events:none;
 }
-#items { position:relative }
+html.radar-shell { scrollbar-gutter:stable }
 .interaction-live:not(:empty) { max-width:min(90vw,38rem); overflow-wrap:anywhere }
 #interaction-live button { pointer-events:auto }
 @media (prefers-reduced-motion:no-preference) {
@@ -162,12 +162,12 @@ button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offse
   dialog:not([open]),dialog:not([open])::backdrop {pointer-events:none}
   @starting-style { dialog[open] {translate:0 5px} }
 
-  /* Only one entrance per level; no per-row delay. */
+  
   .page.active > :is(.toolbar,.section-heading,.panel-title,.page-tools,.hot-board):first-child,
   .page.active > :is(.peer-tab-panel,.research-panel):not([hidden]) > :first-child,
   .feed > .tl-day:first-child > .tl-day-head, .feed > .item:first-child > .item-main,
   #drawer-content:not([hidden]) > :first-child, .drawer-loading, .reader-error,
-  #interaction-live:not(:empty), #items[aria-busy="true"]::before, .feed > .empty,
+  #interaction-live:not(:empty), #feed-update:not(:empty), .feed > .empty,
   #fetch-progress:not([hidden]) .fetch-progress-head, #detail > :first-child,
   #reader:not([hidden]) :is(h1,h2):first-child, #board > :first-child,
   #articles > :first-child, #error:not(:empty), #channel-banner:not([hidden]) {
@@ -187,7 +187,7 @@ button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offse
   @starting-style {#sidebar-scrim:not([hidden]) {opacity:0}}
 }
 @media (max-width:600px) {
-  /* A sliding rail must retain the same geometry until it is offscreen. */
+  
   #sidebar.sidebar {padding:10px 12px}
   #sidebar .nav-section {border-bottom:1px solid var(--line);padding:12px 0}
   #sidebar .nav-section:not(:first-child),#sidebar .sidebar-footer,#sidebar .nav-count {display:block}
@@ -218,11 +218,41 @@ button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offse
   #drawer .reader-main-actions .copied:before { animation:radar-confirm var(--motion-surface) var(--motion-settle) }
 }
 
-/* Keep pagination and the date headings outside containment. */
 @media screen {
-  .feed > .item {content-visibility:auto;contain-intrinsic-block-size:auto 180px}
+  .feed .timeline > .tl-row, .feed > .item {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 190px;
+  }
 }
 @media screen and (max-width:700px) {
-  .feed > .item {contain-intrinsic-block-size:auto 270px}
+  .feed .timeline > .tl-row, .feed > .item {contain-intrinsic-block-size:auto 290px}
 }
-#drawer {contain:layout paint}
+
+.radar-shell #drawer {
+  transform:translate(-50%,-50%);
+  box-shadow:none;
+  contain:layout paint;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .radar-shell #drawer {transition:opacity var(--motion-feedback) var(--motion-settle),visibility 0s linear var(--motion-feedback)}
+  .radar-shell #drawer.open {transition-delay:0s}
+}
+
+.radar-shell #drawer .drawer-body {contain:layout paint}
+.radar-shell #drawer .drawer-foot {box-shadow:none}
+.radar-shell #drawer #brief-body p,
+.radar-shell #drawer .brief-spark,
+.radar-shell #drawer #drawer-title .motion-label,
+.radar-shell #drawer #drawer-content > :first-child {animation:none}
+
+#filter-panel .score-range{flex-wrap:wrap;min-width:min(100%,240px)}
+#filter-panel .range-quick{flex-wrap:wrap;max-width:100%}
+#filter-panel select{max-width:100%}
+
+
+@supports (content-visibility:hidden){
+  #page-radar:not(.active){
+    display:block;position:fixed;inset:0 0 auto;height:0;overflow:clip;
+    content-visibility:hidden;pointer-events:none;
+  }
+}
