@@ -55,10 +55,21 @@ function initBrandPicker(){
   applyBrand();
 }
 
+function updateMotionLabel(element, value){
+  value=String(value);
+  if(element.textContent===value)return;
+  if(!value){element.replaceChildren();return;}
+  const label=document.createElement('span');
+  label.className='motion-label';
+  label.textContent=value;
+  element.replaceChildren(label);
+}
+
 document.querySelectorAll('.nav').forEach(btn => btn.onclick = () => {
   document.querySelectorAll('.nav,.page').forEach(x => x.classList.remove('active'));
   btn.classList.add('active'); $(`#page-${btn.dataset.page}`).classList.add('active');
-  $('#page-title').textContent = pageMeta[btn.dataset.page][0];
+  closeDrawer();
+  updateMotionLabel($('#page-title'),pageMeta[btn.dataset.page][0]);
   $('#page-subtitle').textContent = pageMeta[btn.dataset.page][1];
   $('#page-header').classList.toggle('hidden', btn.dataset.page === 'changelog');
   if (btn.dataset.page === 'timeline') loadTimeline();
@@ -175,7 +186,7 @@ function bindFeed(scope){
         item.style.transition = 'opacity .25s'; item.style.opacity = '0';
         setTimeout(() => {
           item.remove();
-          $('#stars-count').textContent = `${document.querySelectorAll('#stars-items .item').length} 条已收藏`;
+          updateMotionLabel($('#stars-count'),`${document.querySelectorAll('#stars-items .item').length} 条已收藏`);
         }, 260);
       }
       loadStatus();
@@ -241,7 +252,7 @@ function appendItems(target, rows){
 
 async function loadStars(){
   const rows = await api('/api/items?starred=1');
-  $('#stars-count').textContent = `${rows.length} 条已收藏`;
+  updateMotionLabel($('#stars-count'),`${rows.length} 条已收藏`);
   renderItems($('#stars-items'), rows, 200);
 }
 
@@ -257,7 +268,7 @@ async function loadItems(){
   p.set('per_page', ITEMS_PER_PAGE); p.set('page', itemsPage);
   const rows = await api('/api/items?'+p);
   // 勾选「只看未读」时即时反馈：计数（宽度已预留，不产生位移）
-  $('#unread-only-count').textContent = unreadOnly ? `（${rows.length} 条）` : '';
+  updateMotionLabel($('#unread-only-count'),unreadOnly ? `（${rows.length} 条）` : '');
   if(itemsPage === 1) renderItems($('#items'), rows, ITEMS_PER_PAGE);
   else appendItems($('#items'), rows);
   updateFeedMore($('#feed-more'), $('#feed-more-hint'), rows.length, itemsPage);
@@ -265,7 +276,7 @@ async function loadItems(){
 
 async function loadHistory(){
   const rows = await api(`/api/items?archive=archived&per_page=${ITEMS_PER_PAGE}&page=${histPage}`);
-  $('#history-count').textContent = `${rows.length} 条历史资料`;
+  updateMotionLabel($('#history-count'),`${rows.length} 条历史资料`);
   if(histPage === 1) renderItems($('#history-items'), rows, ITEMS_PER_PAGE);
   else appendItems($('#history-items'), rows);
   updateFeedMore($('#history-more'), $('#history-more-hint'), rows.length, histPage);
@@ -274,7 +285,7 @@ async function loadHistory(){
 async function loadSources(){
   if(!$('#sources')) return;
   const rows = await api('/api/sources');
-  $('#source-count').textContent = `${rows.filter(x=>x.enabled).length} 个已启用`;
+  updateMotionLabel($('#source-count'),`${rows.filter(x=>x.enabled).length} 个已启用`);
   const groups = Object.groupBy ? Object.groupBy(rows, x=>x.source_group) : rows.reduce((a,x)=>((a[x.source_group]??=[]).push(x),a),{});
   $('#sources').innerHTML = Object.entries(groups).map(([group,list]) => `<section><h3>${esc(group)}<span>${list.length} 个栏目</span></h3><div class="source-list">${list.map(s=>`
     <article class="source-card">
@@ -566,12 +577,13 @@ if(usageSnapshotEl) usageSnapshotEl.onclick = async () => {
 };
 
 /* ===== 详情抽屉 ===== */
+let drawerTrigger;
 function openDrawer(item){
   if(!item) return;
   drawerItem = item;
   const points = (item.event_points && item.event_points.length) ? `<div class="drawer-points"><h3>时间锚点</h3>${item.event_points.map(p=>`<p><b>${esc(p.date)} · ${esc(p.type || '日期')}</b>${p.context?`<br>${esc(p.context)}`:''}</p>`).join('')}</div>` : '';
   $('#drawer-meta').innerHTML = `${tagHtml(item.category)}<span>${esc(item.source_name)}</span><span class="publish-date ${item.published?'':'unverified'}">${esc(item.published || '发布时间待核实')}</span>${accessLabels[item.access_type]?`<span class="access access-${esc(item.access_type)}">${esc(accessLabels[item.access_type])}</span>`:''}${linkTag(item)}<span class="item-score ${item.score>=8?'hot':''}">${item.score}</span>`;
-  $('#drawer-title').textContent = item.title;
+  updateMotionLabel($('#drawer-title'),item.title);
   const reasonBox = $('#drawer-reason');
   if(item.reason){ reasonBox.innerHTML = `<b>推荐理由</b> ${esc(item.reason)}`; reasonBox.hidden = false; } else reasonBox.hidden = true;
   const pointsBox = $('#drawer-points');
@@ -580,9 +592,13 @@ function openDrawer(item){
   $('#drawer-original').href = item.url;
   $('#drawer-star').textContent = item.starred ? '★ 已收藏' : '☆ 收藏';
   $('#drawer-star').classList.toggle('on', !!item.starred);
+  if($('#drawer').inert)drawerTrigger=document.activeElement;
+  $('#drawer').inert=false;
   $('#drawer').classList.add('open');
+  $('#drawer .drawer-body').scrollTop=0;
   $('#drawer').setAttribute('aria-hidden','false');
   $('#drawer-overlay').hidden = false;
+  $('#drawer-close').focus({preventScroll:true});
   loadDrawerContent(item);
 }
 /* ===== 抽屉正文：公众号文章按需抓取并展示（其余来源提示打开原文） ===== */
@@ -609,6 +625,9 @@ function loadDrawerContent(item){
   }).catch(() => showNote('正文加载失败，请打开原文查看。'));
 }
 function closeDrawer(){
+  if($('#drawer').inert)return;
+  $('#drawer').inert=true;
+  drawerTrigger?.focus({preventScroll:true});
   $('#drawer').classList.remove('open');
   $('#drawer').setAttribute('aria-hidden','true');
   $('#drawer-overlay').hidden = true;

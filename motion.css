@@ -1,0 +1,219 @@
+/* Shared state transitions. Moving a surface never changes its layout box. */
+:root {
+  --motion-tap: 90ms;
+  --motion-feedback: 140ms;
+  --motion-surface: 190ms;
+  --motion-settle: cubic-bezier(.2,.75,.25,1);
+}
+
+#app > main { width: auto; }
+:where(progress, .reader-score, .stats strong, .unread-only-count, #fetch-progress-message) {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep pointer and keyboard feedback local even inside a long feed. */
+  :where(button, .btn, .pill-button):not(:disabled):active { scale: .98; }
+  :where(button, .btn, .pill-button) {
+    transition: scale var(--motion-tap) var(--motion-settle),
+      background-color var(--motion-feedback), color var(--motion-feedback);
+  }
+  .nav, .chip, .seg-item, .star, .hk-word {
+    transition: scale var(--motion-tap) var(--motion-settle), color var(--motion-feedback),
+      background-color var(--motion-feedback), border-color var(--motion-feedback);
+  }
+  .admin-chevron, .snapshot-inspector, .cover-img, .mo-cover>img {
+    transition-timing-function: var(--motion-settle);
+    transition-duration: var(--motion-surface);
+  }
+  .toggle span:after { transition: transform var(--motion-feedback) var(--motion-settle); }
+  .toggle input:checked+span:after { left: 3px; transform: translateX(18px); }
+
+  .drawer {
+    transition: opacity var(--motion-feedback), transform var(--motion-surface) var(--motion-settle),
+      visibility 0s linear var(--motion-surface);
+  }
+  .drawer.open { transition-delay: 0s; }
+  #drawer-overlay {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--motion-feedback), visibility 0s;
+  }
+  #drawer-overlay[hidden] {
+    display: block !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, var(--motion-feedback);
+  }
+
+  /* Native dialogs keep their focus and Escape handling. */
+  dialog, dialog::backdrop {
+    opacity: 0;
+    transition: opacity var(--motion-feedback), display var(--motion-feedback) allow-discrete,
+      overlay var(--motion-feedback) allow-discrete;
+  }
+  dialog[open], dialog[open]::backdrop { opacity: 1; }
+  @starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } }
+
+  :is(#toast, #card-menu, #fetch-result, #notice) {
+    transition: opacity var(--motion-feedback), translate var(--motion-feedback) var(--motion-settle),
+      display var(--motion-feedback) allow-discrete;
+  }
+  :is(#toast, #card-menu, #fetch-result, #notice)[hidden] {
+    opacity: 0; translate: 0 3px; pointer-events: none;
+  }
+  @starting-style {
+    :is(#toast, #card-menu, #fetch-result, #notice):not([hidden]) { opacity: 0; translate: 0 3px; }
+  }
+  .page.active > header, .page.active > nav, #page-heading .heading-title,
+  .motion-label, .empty-state {
+    animation: radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+  @keyframes radar-arrive { from { opacity: .72; translate: 0 2px; } }
+  .skeleton-card { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #filter-panel:not([hidden]), .research-panel:not([hidden]) > h2,
+  [role="tabpanel"]:not([hidden]) > header, details[open] > summary + p,
+  #mo-expression-panel:not([hidden]) > header {
+    animation: radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+  .cover-img {
+    transition: opacity var(--motion-feedback), transform var(--motion-surface) var(--motion-settle);
+  }
+  .cover-link:not(.has-photo) > .cover-img { opacity: 0; }
+  .global-fetch-banner.indeterminate #fetch-progress-meter {
+    animation: none; background-position: center;
+  }
+  .global-fetch-banner #fetch-progress-meter::-webkit-progress-value { transition: none; }
+  .badge[data-state], [aria-pressed], [aria-selected] {
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: var(--motion-feedback);
+  }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .heat-cell:hover, .brand-option:hover, .resource-card:hover, .peer-item-card:hover,
+  .cover-link:hover .cover-img, .mo-cover:hover>img { transform: none; }
+}
+
+@media (min-width: 701px) and (max-width: 950px) {
+  #page-settings .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  #page-settings .panel { min-width: 0; }
+}
+@media (max-width:600px) and (prefers-reduced-motion:no-preference) {
+  #sidebar { transition: transform var(--motion-surface) var(--motion-settle); }
+}
+button.hot-title {
+  appearance: none; background: transparent; border: 0; padding: 0; text-align: start; cursor: pointer;
+}
+button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.run-log-panel { container-type: inline-size; }
+@container (max-width: 600px) {
+  .run-log-day { grid-template-columns: minmax(0,1fr); }
+  .run-log-row > summary { grid-template-columns: minmax(0,1fr) auto; }
+  .run-log-row > summary .run-log-metrics { grid-column: 1 / -1; }
+  .run-log-tasks { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .run-log-detail { overflow-wrap: anywhere; }
+}
+.feed .item-main { min-width: 0; overflow-wrap: anywhere; }
+/* Changes stay on the control, heading or first result. Never composite a whole feed. */
+:where(.number, [id$="-count"], #total, #fetch-progress-counts, .tl-day-count, .nav-count) {
+  font-variant-numeric: tabular-nums;
+}
+.motion-label { display:inline-block; max-width:100%; vertical-align:baseline; overflow-wrap:anywhere }
+#items[aria-busy="true"]::before {
+  content:"正在更新资讯…"; position:absolute; z-index:2; inset-inline-end:8px; top:4px;
+  padding:4px 10px; border-radius:8px; background:var(--surface); color:var(--text-2);
+  font-size:13px; pointer-events:none;
+}
+#items { position:relative }
+.interaction-live:not(:empty) { max-width:min(90vw,38rem); overflow-wrap:anywhere }
+#interaction-live button { pointer-events:auto }
+@media (prefers-reduced-motion:no-preference) {
+  :is(button,.btn,.nav,.nav-item,.chip,.seg-item,.pill-button,.star,.jobpick,.hk-word,
+      .hot-item,.item,.topic-card,.resource-card,.peer-item-card,.brand-option,.heat-cell,
+      .toggle span,.cover-hover,.mo-cover-hover,.snapshot-handoff-link) {
+    transition-property:color,background-color,border-color,opacity,transform,scale;
+    transition-duration:var(--motion-feedback),var(--motion-feedback),var(--motion-feedback),
+                        var(--motion-feedback),var(--motion-feedback),var(--motion-tap);
+    transition-timing-function:var(--motion-settle);
+  }
+  :is(button,.btn,.nav-item,.chip,.star):enabled:active,
+  a:is(.btn,.nav-item):active { scale:.98 }
+  :is(button,.btn):disabled { transition-delay:0s }
+  button[disabled][data-star-id] { opacity:.67 }
+  .nav svg, .nav-item svg, .brief-fold svg, .admin-chevron {
+    transition:opacity var(--motion-feedback),transform var(--motion-feedback) var(--motion-settle);
+  }
+  .nav.active svg, .star.on:not([data-star-id]), .jobpick.selected .kicker {
+    animation:radar-confirm var(--motion-surface) var(--motion-settle);
+  }
+  @keyframes radar-confirm { from {scale:.94;opacity:.7} }
+  dialog { translate:0 5px; transition:opacity var(--motion-feedback),
+    translate var(--motion-surface) var(--motion-settle),
+    display var(--motion-feedback) allow-discrete,overlay var(--motion-feedback) allow-discrete }
+  dialog[open] {translate:0}
+  dialog:not([open]),dialog:not([open])::backdrop {pointer-events:none}
+  @starting-style { dialog[open] {translate:0 5px} }
+
+  /* Only one entrance per level; no per-row delay. */
+  .page.active > :is(.toolbar,.section-heading,.panel-title,.page-tools,.hot-board):first-child,
+  .page.active > :is(.peer-tab-panel,.research-panel):not([hidden]) > :first-child,
+  .feed > .tl-day:first-child > .tl-day-head, .feed > .item:first-child > .item-main,
+  #drawer-content:not([hidden]) > :first-child, .drawer-loading, .reader-error,
+  #interaction-live:not(:empty), #items[aria-busy="true"]::before, .feed > .empty,
+  #fetch-progress:not([hidden]) .fetch-progress-head, #detail > :first-child,
+  #reader:not([hidden]) :is(h1,h2):first-child, #board > :first-child,
+  #articles > :first-child, #error:not(:empty), #channel-banner:not([hidden]) {
+    animation:radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+  #reader-ai-topics button.article-ai-link,#brief-body p,#brief-body .brief-point,
+  #reader-more[open] .reader-more-actions {
+    animation:radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+  #brief-body {transition:grid-template-rows var(--motion-surface) var(--motion-settle),opacity var(--motion-feedback)}
+  #drawer .drawer-foot .reader-main-actions .copied:before,#drawer #drawer-star.on:before,
+  .brief-copy.done svg,.brief-spark:not(.waiting *) {
+    animation:radar-confirm var(--motion-surface) var(--motion-settle);
+  }
+  #sidebar-scrim {transition:opacity var(--motion-feedback),display var(--motion-feedback) allow-discrete}
+  #sidebar-scrim[hidden] {opacity:0;pointer-events:none}
+  @starting-style {#sidebar-scrim:not([hidden]) {opacity:0}}
+}
+@media (max-width:600px) {
+  /* A sliding rail must retain the same geometry until it is offscreen. */
+  #sidebar.sidebar {padding:10px 12px}
+  #sidebar .nav-section {border-bottom:1px solid var(--line);padding:12px 0}
+  #sidebar .nav-section:not(:first-child),#sidebar .sidebar-footer,#sidebar .nav-count {display:block}
+  #sidebar .nav-item {flex-direction:row;gap:22px;font-size:13px;padding:9px 12px}
+}
+@media (prefers-reduced-motion:reduce) {
+  button:active,.btn:active,.nav:active {scale:none!important}
+}
+
+.cl-content, .cl-li, .cl-entry-body { min-width:0; overflow-wrap:anywhere }
+#reader-ai-topics .article-ai-link:hover span:not(:focus-visible) { -webkit-line-clamp:2 }
+@media (prefers-reduced-motion:no-preference) {
+  .page.active > .cl-days > :first-child .cl-day-head,
+  .page.active > :first-child:is(h2,h3,.panel-head,.section-head),
+  .page.active .cl-day:first-child .cl-day-head, #page-subtitle:not(:empty) .motion-label {
+    animation:radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .feed-filter-summary:not([hidden]) > span:last-of-type,
+  .annotation-group button[aria-pressed="true"] svg,
+  .page.active > .stats:first-child strong,
+  .page.active > .timeline:first-child > :first-child .tl-day-head {
+    animation:radar-arrive var(--motion-feedback) var(--motion-settle);
+  }
+  .drawer:not(.open) {pointer-events:none}
+  #drawer .reader-main-actions .copied:before { animation:radar-confirm var(--motion-surface) var(--motion-settle) }
+}

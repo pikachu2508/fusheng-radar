@@ -6,7 +6,7 @@
 <title>福星雷达 · 福建师范大学校园资讯</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2230'/%3E%3Cg stroke='%234fa3b3' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='2' fill='%234fa3b3' stroke='none'/%3E%3Cpath d='M16 8a8 8 0 0 1 8 8'/%3E%3Cpath d='M16 4a12 12 0 0 1 12 12'/%3E%3Cpath d='M20.5 20.5 26 26'/%3E%3C/g%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('fusheng-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="motion.css?v=20261215a">
 </head>
 <body>
 <div id="app">
@@ -162,16 +162,16 @@
 </div>
 
 <div id="drawer-overlay" class="drawer-overlay" hidden></div>
-<aside id="drawer" class="drawer" aria-hidden="true">
+<aside id="drawer" inert class="drawer" aria-hidden="true">
   <header class="drawer-head">
-    <div class="drawer-meta"></div>
+    <div id="drawer-meta" class="drawer-meta"></div>
     <button id="drawer-close" class="icon-btn" aria-label="关闭">✕</button>
   </header>
   <div class="drawer-body">
-    <h2 class="drawer-title"></h2>
-    <div class="drawer-reason" hidden></div>
-    <div class="drawer-points" hidden></div>
-    <div class="drawer-excerpt"></div>
+    <h2 id="drawer-title" class="drawer-title"></h2>
+    <div id="drawer-reason" class="drawer-reason" hidden></div>
+    <div id="drawer-points" class="drawer-points" hidden></div>
+    <div id="drawer-excerpt" class="drawer-excerpt"></div>
     <div id="drawer-content" hidden></div>
   </div>
   <footer class="drawer-foot">
@@ -180,6 +180,6 @@
   </footer>
 </aside>
 <script src="api-data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261215a"></script>
 </body>
 </html>
