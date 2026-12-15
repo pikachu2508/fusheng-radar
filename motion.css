@@ -217,3 +217,12 @@ button.hot-title:focus-visible { outline: 2px solid var(--accent); outline-offse
   .drawer:not(.open) {pointer-events:none}
   #drawer .reader-main-actions .copied:before { animation:radar-confirm var(--motion-surface) var(--motion-settle) }
 }
+
+/* Keep pagination and the date headings outside containment. */
+@media screen {
+  .feed > .item {content-visibility:auto;contain-intrinsic-block-size:auto 180px}
+}
+@media screen and (max-width:700px) {
+  .feed > .item {contain-intrinsic-block-size:auto 270px}
+}
+#drawer {contain:layout paint}

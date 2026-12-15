@@ -595,11 +595,11 @@ function openDrawer(item){
   if($('#drawer').inert)drawerTrigger=document.activeElement;
   $('#drawer').inert=false;
   $('#drawer').classList.add('open');
-  $('#drawer .drawer-body').scrollTop=0;
   $('#drawer').setAttribute('aria-hidden','false');
   $('#drawer-overlay').hidden = false;
-  $('#drawer-close').focus({preventScroll:true});
   loadDrawerContent(item);
+  $('#drawer .drawer-body').scrollTop=0;
+  $('#drawer-close').focus({preventScroll:true});
 }
 /* ===== 抽屉正文：公众号文章按需抓取并展示（其余来源提示打开原文） ===== */
 function loadDrawerContent(item){
